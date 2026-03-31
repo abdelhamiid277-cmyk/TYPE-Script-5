@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  overflow: hidden;
+  position: relative;
+  transition: background 0.5s ease;
+}
+
+.App.dark {
+  background: linear-gradient(135deg, #222, #555);
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  transition: all 0.5s ease;
+}
+.shape.one {
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.15);
+  top: -100px;
+  left: -100px;
+}
+.shape.two {
+  width: 250px;
+  height: 250px;
+  background: rgba(255,255,255,0.1);
+  bottom: -100px;
+  right: -100px;
+}
+
+.card {
+  width: 350px;
+  padding: 30px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  position: relative;
+  transition: all 0.5s ease;
+}
+.App.dark .card {
+  background: rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card h2 {
+  color: #fff;
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  /* Gradient text */
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin-bottom: 20px;
+
+  /* Shadow effect */
+  text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark mode */
+.dark .title {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.toggle-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.input-container {
+  display: flex;
+  margin-bottom: 20px;
+}
+.input-container input {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 20px 0 0 20px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+.input-container input:focus {
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+.input-container button {
+  background: #6c63ff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.input-container button:hover {
+  background: #2575fc;
+  transform: scale(1.05);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+.task-item {
+  background: rgba(255,255,255,0.2);
+  padding: 12px 15px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.App.dark .task-item {
+  background: rgba(0,0,0,0.3);
+}
+.task-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+.task-text {
+  color: #fff;
+  font-size: 16px;
+}
+.task-done {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+
+@media (max-width: 400px) {
+  .card {
+    width: 90%;
+    padding: 20px;
+  }
+  .input-container input {
+    font-size: 14px;
+  }
+  .task-text {
+    font-size: 14px;
+  }
+}
